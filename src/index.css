@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #fdf5fb;
+    color: #1a0a14;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #fff0f7;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #ff4da6;
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl border border-pink-100/60 rounded-2xl shadow-lg;
+  }
+
+  .glass-dark {
+    @apply bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-pink-500 to-pink-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-pink-500/40 hover:scale-105 transition-all duration-300 cursor-pointer;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-6 py-3 text-pink-600 font-semibold rounded-xl border border-pink-200 hover:bg-pink-50 hover:border-pink-400 transition-all duration-300 cursor-pointer;
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(90deg, #ffe0ef 25%, #fff5fb 50%, #ffe0ef 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.8s linear infinite;
+  }
+
+  .glow-pink {
+    box-shadow: 0 0 30px rgba(255, 77, 166, 0.35);
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-pink-500 via-pink-600 to-purple-500 bg-clip-text text-transparent;
+  }
+
+  .input-base {
+    @apply w-full px-4 py-3 rounded-xl border border-pink-100 bg-white/80 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent transition-all duration-300 text-gray-800 placeholder-gray-400;
+  }
+}
+
+@layer utilities {
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+  .animation-delay-500 { animation-delay: 500ms; }
+}
+
+/* Custom star rating */
+.star-filled { color: #ff4da6; }
+.star-empty  { color: #ffd0e8; }
+
+/* Badge glow */
+.ai-badge {
+  background: linear-gradient(135deg, #ff4da6, #c40068);
+  box-shadow: 0 0 20px rgba(255, 77, 166, 0.6), 0 0 40px rgba(255, 77, 166, 0.2);
+}
+
+/* Hero mesh gradient */
+.hero-mesh {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(255,77,166,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(196,0,104,0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 10% 80%, rgba(255,184,228,0.12) 0%, transparent 50%),
+    #fdf5fb;
+}
+
+/* Navbar blur */
+.navbar-blur {
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* Toggle switch */
+.toggle-track {
+  transition: background 0.3s ease;
+}
+
+/* Product card hover */
+.product-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(255, 77, 166, 0.18);
+}
+
+/* AI Best pick glow ring */
+.ai-best-ring {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* Bento card */
+.bento-card {
+  @apply glass-card p-6 hover:shadow-xl transition-all duration-300 cursor-default;
+}
+.bento-card:hover {
+  border-color: rgba(255,77,166,0.35);
+  transform: translateY(-3px);
+}
+
+/* Price badge */
+.price-badge {
+  @apply font-display font-bold text-lg text-pink-600;
+}
+
+/* Marketplace badge */
+.marketplace-badge {
+  @apply text-xs font-semibold px-2 py-1 rounded-full bg-pink-50 text-pink-600 border border-pink-100;
+}
+
+/* Skeleton pulse */
+.skeleton {
+  @apply rounded-xl bg-pink-50 relative overflow-hidden;
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 25%, rgba(255,255,255,0.6) 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+/* Modal overlay */
+.modal-overlay {
+  background: rgba(26, 10, 20, 0.5);
+  backdrop-filter: blur(8px);
+}
+
+/* Search bar focus glow */
+.search-input:focus-within {
+  box-shadow: 0 0 0 3px rgba(255,77,166,0.25), 0 8px 30px rgba(255,77,166,0.15);
+}
